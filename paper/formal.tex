@@ -1,0 +1,73 @@
+\section{Formal verification}\label{sec:formal}
+The reduction starts with four distinct terminals in a finite digraph.
+Two are sinks and every other vertex has one or two distinct outgoing
+neighbors. Lean treats the selections by their incidence determinants.
+The table groups all 67 targets by number
+in \texttt{anc/lean/Guide.md}. Names are relative to \texttt{Pfaffian}.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper statement & Audit targets & Lean entry point\\
+\midrule
+Products and signs & 1--5 & \texttt{d\_signCols}\\
+Proposition~\ref{prop:certificate}, certificates & 6--11 & \texttt{not\_isSignable\_iff\_certificate}\\
+Lemmas~\ref{lem:sign} and~\ref{lem:linkage}, trees & 13--20 & \texttt{Instance.lemma4}, \texttt{Instance.lemma5}\\
+Proposition~\ref{four}, minimum & 12, 21--23, 67 & \texttt{Instance.four\_is\_sharp}\\
+Theorem~\ref{thm:pair}, reduction & 24--30, 52--53, 62 & \texttt{theorem1}\\
+Examples in Sections~\ref{sec:intro} and~\ref{sec:construction} & 31--34, 57 & \texttt{bottleneck\_not\_hasLinkage}\\
+Corollary~\ref{webbcor}, matroids & 55--56 & \texttt{Instance.webb\_corollary}\\
+Complementary columns & 58--59 & \texttt{isP0\_iff\_sign\_constancy}\\
+Theorem~\ref{thm:sparse}, reduction & 35--41, 54, 63 & \texttt{theorem2}, \texttt{Instance.eq\_two}\\
+Two entries, nonnegativity & 42--43, 64 & \texttt{isP0\_of\_good}, \texttt{theorem2\_two}\\
+Ternary minor values & 65--66 & \texttt{principal\_minor\_zero\_or\_pow\_two}\\
+Corollary~\ref{cor:selection}, signs and expansion & 49--51, 60--61 & \texttt{Instance.corollary6}\\
+Proposition~\ref{prop:oracle}, search & 44--48 & \texttt{findSigning\_correct}, \texttt{recover\_spec}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\emph{Scope.}\enspace
+The file \texttt{anc/lean/pfaffian/Pfaffian/Main.lean} states both reductions.
+For \mbox{Theorem~\ref{thm:pair}}, over any field of characteristic zero,
+linkage is equivalent both to failure of the Pfaffian property and to
+failure of signability. For Theorem~\ref{thm:sparse}, over an ordered field,
+the loopless construction gives $N=B^{-1}C$ with unit diagonal, at most
+three nonzeros per column and total unimodularity. The matrix is $P_0$
+exactly when there is no linkage.
+
+The certificate bound holds over any field.
+The two-entry proof uses contraction.
+The predicate \texttt{Good} allows one off-diagonal weight of magnitude
+at most one in a unit-diagonal column. The zero-or-power-of-two
+conclusion uses the ternary alphabet.
+The four-base minimum concerns the constructed rational pairs.
+The expansion bound assumes the reachability conditions.
+The matroid corollary assumes \texttt{TURepUnique}, proved in
+Section~\ref{sec:signs}. The two main reductions do not use this hypothesis.
+
+With $-1\ne1$ and oracles satisfying their specifications, the signing
+procedure returns a correct answer in at most $|E|+2$ search calls,
+including the initial basis search. Witness recovery assumes a correct
+decision oracle. The preliminary degree reduction, hardness of directed
+two-linkage, bit costs and complexity-class conclusions lie outside Lean.
+
+\smallskip\noindent\emph{Reproduction.}\enspace
+The toolchain is Lean 4.35.0. The Lake manifest pins
+Mathlib to commit \texttt{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+On Linux with Python 3.10 or later, Git, curl, zstd and elan, run
+\begin{verbatim}
+elan toolchain install leanprover/lean4:v4.35.0
+LEAN_NUM_THREADS=1 python3 anc/lean/verify.py --cache
+\end{verbatim}
+Omit \verb|--cache| if the pinned dependencies are already built.
+The verifier builds the library, audits the 66 names in
+\texttt{anc/lean/targets.txt} and checks \texttt{Instance.four\_is\_sharp}
+in \texttt{anc/lean/FourIsSharp.lean} separately.
+It runs \texttt{leanchecker} on the compiled modules and sends the
+two exports with their dependencies to Nanoda. The replay covers 28 library modules and one separate module. The permitted axioms are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+Success ends with \texttt{Passed 67 audit targets.}

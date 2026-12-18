@@ -1,0 +1,15 @@
+\section{Discussion}\label{sec:discussion}
+What can a search algorithm do with a promise that a signing exists?
+Proposition~\ref{prop:oracle} allows the algorithm to report failure.
+That option lets it decide signability, which is coNP-complete by
+Theorem~\ref{thm:pair}. Every signable pair produced by our reduction
+already admits the all-positive signing. The complexity of finding a
+signing on arbitrary promised inputs remains open here.
+
+How many common bases are needed to rule out a signing?
+Proposition~\ref{prop:certificate} gives a linear bound over any field.
+For the pairs constructed in Section~\ref{sec:construction}, switching the
+two special colors together gives the four bases of Proposition~\ref{four}.
+Webb's question \cite[Conjecture 3.12]{webb} is whether an absolute
+constant suffices for every nonsignable regular pair. The argument with
+two special colors uses the structure of the constructed graph.

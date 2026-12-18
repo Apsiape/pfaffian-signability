@@ -1,0 +1,110 @@
+\section{From disjoint paths to colored arcs}\label{sec:construction}
+An instance consists of a digraph $D$ and four distinct terminals $a,b,x,y$. The question is
+whether there are vertex-disjoint directed paths from $a$ to $x$ and from $b$ to $y$. The
+prescribed pairing matters.
+
+\smallskip\noindent\emph{Normalizing the instance.}\enspace
+Delete loops, duplicate arcs, arcs entering $a,b$ and arcs leaving $x,y$. No solution needs
+any of them. If either prescribed destination is individually unreachable, replace the input
+by the negative example in Figure~\ref{fig:2}, right. Delete every vertex that cannot be
+reached from a source or cannot reach a sink.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \dx/\texta in {0/{Disjoint routes},7.45/{Shared bottleneck}}{
+\begin{scope}[shift={(\dx,0)}]
+\node[first] (a) at (0,.69) {$a$};\node[second] (b) at (0,-.69) {$b$};
+\node[first] (x) at (4.6,.69) {$x$};\node[second] (y) at (4.6,-.69) {$y$};
+\node[tag] at (2.3,1.38) {\texta};
+\ifdim \dx pt=0pt
+\draw[aa] (a)--(x);\draw[bb] (b)--(y);
+\else
+\node[vertex] (w) at (2.3,0) {$w$};
+\draw[aa] (a)--(w);\draw[aa] (w)--(x);
+\draw[bb] (b)--(w);\draw[bb] (w)--(y);
+\fi
+\end{scope}}
+\draw[black!38] (6.05,-1.1)--(6.05,1.55);
+\end{tikzpicture}
+\caption{Each source can reach its prescribed destination in both examples. On the right every such pair of paths shares $w$, so it cannot produce two disjoint branches.}\label{fig:2}
+\end{figure}
+
+Replace every vertex of outdegree greater than two by a private binary tree directed away from
+its root. Redirect incoming arcs to the root and put each outgoing choice at a different leaf.
+For a source retain its label at the root. A path entering the tree must pass through that
+root, so two disjoint paths cannot use the same replacement tree. Contracting or lifting paths
+preserves the answer. The total size remains linear.
+
+We continue to write $D$ for the resulting digraph. The roles of these
+conditions are separate. The two matrix decisions use only that $x,y$ are
+sinks and that each other vertex has one or two distinct outgoing choices.
+Looplessness gives the unit diagonal in Theorem~\ref{thm:sparse}.
+Reachability is used for the additional expansion property in
+Section~\ref{sec:signs}. Every vertex is reached from $a$ or $b$ and
+can reach a sink, and each source can reach its prescribed destination.
+
+\smallskip\noindent\emph{Purpose of the additional vertices.}\enspace
+We need a tree that works before any routes are chosen, even in the negative instance. We also
+need every one-color change to preserve that tree's sign. A new subdivision vertex for each
+original arc lets an unused route return to $z$ after one step. A separate entrance and gate
+for each branch ensure that changing the first arc alone never changes its destination.
+
+\subsection{The construction}\label{sec:construction-details}
+Add $z$, two entrances $c_1,c_2$, two gates $p,q$, and one vertex $t_e$ for each arc $e$ of
+$D$. A color consists of two arcs with the same tail. Table~\ref{tab:colors} gives every color
+once. Figure~\ref{fig:3} shows the first entrance and a subdivided arc. Choosing the first
+head in each row gives the \emph{baseline}.
+
+\begin{table}[htbp]
+\centering
+\caption{The two possible arcs of each color.}\label{tab:colors}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Color & Tail & First head & Second head\\ \midrule
+Special 1 & $z$ & $y$ & $c_1$\\
+Special 2 & $z$ & $x$ & $c_2$\\
+Entrance 1 & $c_1$ & $y$ & $p$\\
+Entrance 2 & $c_2$ & $x$ & $q$\\
+Gate 1 & $p$ & $z$ & $a$\\
+Gate 2 & $q$ & $z$ & $b$\\ \midrule
+Nonsink $u$ with outgoing arcs $e,f$ & $u$ & $t_e$ & $t_f$\\
+Nonsink $u$ with sole outgoing arc $e$ & $u$ & $t_e$ & $z$\\
+Original arc $e=uw$ & $t_e$ & $z$ & $w$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\node[vertex] (z) at (0,0) {$z$};
+\node[vertex] (c) at (2.35,0) {$c_1$};
+\node[vertex] (p) at (4.7,0) {$p$};
+\node[first] (a) at (7.05,0) {$a$};
+\node[vertex] (y) at (1.18,1.32) {$y$};
+\draw[aa] (z)--(y);\draw[aa] (c)--(y);
+\draw[aa] (p) to[bend left=32] (z);
+\draw[bb] (z)--(c);\draw[bb] (c)--(p);\draw[bb] (p)--(a);
+\draw[black!38] (8.1,1.6)--(8.1,-1.2);
+\node[vertex] (u) at (9.05,0) {$u$};
+\node[vertex] (t) at (10.95,0) {$t_e$};
+\node[vertex] (w) at (12.85,0) {$w$};
+\node[vertex] (zz) at (10.95,1.32) {$z$};
+\draw[aa] (t)--(zz);\draw[aa] (u)--(t);\draw[bb] (t)--(w);
+\draw[bb] (u) to[bend left=22] (zz);
+\end{tikzpicture}
+\caption{Left, the first branch can enter $D$ only through $c_1,p,a$. Right, an arc $e=uw$ when $u$ has outdegree one. Solid arcs are first choices and dashed arcs are second choices. The two drawings use the same $z$.}\label{fig:3}
+\end{figure}
+
+\smallskip\noindent\emph{Encoding choices by matrices.}\enspace
+Each ordinary vertex (every vertex except $z,x,y$) owns one color. With the two special colors
+at $z$, this gives $r=|V(D)|+|E(D)|+4$ colors on $r+1$ vertices. List the special colors first, then the
+ordinary colors in any order.
+
+Use $+1$ at the tail and $-1$ at the head. Delete row $z$. List rows $y,x$ first, then the
+ordinary vertices in color order. In $A=[B\ C]$, let $B$ and $C$ record first and second
+choices, respectively, in the same order as $P=[I_r\ I_r]$. The construction has polynomial
+size.

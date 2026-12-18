@@ -1,0 +1,70 @@
+\section{The two decision problems}\label{sec:cert}
+\smallskip\noindent\emph{Previous work.}\enspace
+Webb \cite[Lemma 3.10 and Theorem 3.11]{webb} introduced Pfaffian matroid pairs and
+proved coNP membership for signability of regular matroid pairs by a certificate
+involving at most $2|E|+2$ common bases. Matoya and Oki \cite{mo} developed the
+counting theory for linear matroid intersection and parity. We give the
+decision problems binary-encoded rational matrices as input. The argument below
+handles unequal magnitudes as well as signs and gives a bound of $|E|+1$.
+
+For the two vertex classes of a balanced bipartite graph, the two endpoint indicator matrices
+have perfect matchings as their common bases. Signability is then the classical
+Pfaffian orientation problem, solvable in polynomial time \cite[Section 9]{rst} (see also \cite{mc}).
+Allowing a graph incidence matrix on one side already gives
+Theorem~\ref{thm:pair}. Both matrices in the reduction remain totally unimodular,
+meaning that every square minor belongs to $\{0,1,-1\}$.
+
+For two realizable oriented matroids with a common basis, Chaiken \cite[Theorems 1.6, 3.1 and 3.2]{chaiken} relates opposite relative signs on common bases to the existence of a common nonzero covector after dualizing one matroid. His NP-hardness proof for common covectors
+\cite[Theorem 5.5]{chaiken} uses the deficient rank sum case. Here the ranks
+after dualization sum to $|E|$ and a common basis before dualization is supplied.
+Section~\ref{sec:network} explains the additional distinction between constancy
+of signs and constancy of products.
+
+\smallskip\noindent\emph{Search.}\enspace
+A routine that finds a signing or correctly reports failure decides existence.
+If existence is promised, the reduction gives no lower bound for finding a signing.
+On every signable instance that it produces, the all-positive signing works.
+
+\subsection{A certificate over any field}\label{sec:negative}
+In this subsection $A$ and $P$ may have entries in any field.
+A signing still uses the factors $1$ and $-1$.
+A collection of common bases is \emph{inconsistent} if no signing makes
+their determinant products equal. For instance, for the rational rows
+$A=(1,2)$ and $P=(1,1)$, the two singleton bases are already inconsistent.
+Their product magnitudes differ. The other source of inconsistency is a
+parity constraint.
+
+\begin{proposition}\label{prop:certificate}
+Over any field, a pair is nonsignable if and only if it has an inconsistent
+collection of at most $|E|+1$ common bases. Over the rationals both decisions
+of Theorem~\ref{thm:pair} belong to $\mathrm{coNP}$.
+\end{proposition}
+\begin{proof}
+A collection of size at most one is always consistent. In characteristic
+two every sign equals one, so two unequal products suffice. In any other
+characteristic, two bases suffice if their values fail to agree up to sign.
+Assume henceforth that all products agree up to sign and fix a common
+basis $T_0$. Write $d(T)=(-1)^{b_T}d(T_0)$ and attach sign $(-1)^{s_e}$
+to column $e$. Equality of the two signed products is equivalent to
+\[
+             (\one_T+\one_{T_0})^\top s=b_T
+              \quad\text{over }\FF_2.
+              \tag{1}\label{eq:1}
+\]
+Here $\one_T$ is the incidence vector of $T$. Comparing with one reference
+basis has a useful effect. Since the two bases have the same size,
+each coefficient row has even weight. Thus the augmented rows lie in
+\[
+ \{(v,b)\in\FF_2^E\times\FF_2:\textstyle\sum_{e\in E}v_e=0\},
+\]
+a space of dimension $|E|$ when $E\ne\varnothing$.
+Inconsistency means that $(0,1)$ belongs to their span. Select a basis
+of this span and list its at most $|E|$ common bases together with $T_0$.
+These constraints are already inconsistent. The converse follows by
+restriction, and $E=\varnothing$ admits at most one common basis.
+
+For rational input the verifier checks common bases by exact determinants,
+then compares magnitudes and solves~\eqref{eq:1} by binary elimination.
+All these operations have polynomial bit complexity. For failure of the
+Pfaffian property alone, two bases of unequal product suffice.
+\end{proof}

@@ -1,0 +1,13 @@
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The construction encodes two directed paths by the destinations of two
+branches. Adding incidence columns along each branch gives the determinant
+sign. Switching the two special colors together produces the parity
+obstruction. Expressing the other arcs in the basis of the initial tree
+turns each determinant product into a principal minor.
+
+The finite checks compare paths with determinants and the oracle procedure
+with exhaustive signing. The proofs are independent of these computations.
+The Lean development starts with degree-bounded digraphs and treats the
+matrix reductions algebraically. Appendix~\ref{sec:formal} specifies its hypotheses
+and scope.

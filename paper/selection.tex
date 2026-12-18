@@ -1,0 +1,25 @@
+\section{Choosing opposite pairs at a fixed assignment}\label{sec:examples}
+The next observation explains why a satisfying assignment alone cannot settle
+the sign question for a tree expansion. A signed not-all-equal row is satisfied when its literal signs include both $+$ and $-$. Give
+each color a ternary row, positive at its tail and negative at its two heads. The all-positive
+assignment satisfies every row. In this assignment the pairs of opposite literals are exactly
+the two choices of arc, oriented from positive to negative. Order the columns by
+row label, use $+1$ at the tail, and delete the same vertex row throughout.
+Changing the vertex deleted or either ordering can only flip all tree signs
+together, by the zero sum of the incidence rows and the determinant permutation rule.
+
+\clearpage
+\begin{corollary}\label{cor:selection}
+Given ternary rows of this form and the all-positive assignment, deciding whether one can
+choose an opposite pair per row to obtain spanning trees of both determinant signs is
+NP-complete. This holds even under the expansion condition of Section~\ref{sec:signs}.
+\end{corollary}
+
+\begin{proof}
+Two trees certify membership in NP. The construction always gives a positive tree and
+satisfies expansion. By Lemma~\ref{lem:linkage}, a negative tree exists exactly when the linkage
+exists.
+\end{proof}
+
+This concerns pair selection at a given assignment. It implies no hardness result for finding
+a satisfying assignment.

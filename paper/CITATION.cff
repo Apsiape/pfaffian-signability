@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: Please cite the paper when using these results or programs.
+title: Pfaffian testing and signability for matrix pairs are coNP-complete
+authors:
+- family-names: Mghirbi
+  given-names: Nidhal
+  orcid: https://orcid.org/0009-0005-6534-1118
+- family-names: Douglas
+  given-names: Seth
+  orcid: https://orcid.org/0009-0007-4708-3252
+version: 1.1.0
+doi: 10.5281/zenodo.25136257
+date-released: '2026-12-13'
+license: CC-BY-4.0
+keywords:
+- Pfaffian pairs
+- signability
+- matroid intersection
+- network matrices
+- principal minors
+abstract: When do the common bases of two rational matrices contribute the same nonzero determinant product, and can column signs enforce this condition? We prove that both decisions are coNP-complete. Hardness already holds for a graph incidence matrix paired with two copies of the identity. The key is a tree with two branches. Interchanging their destinations reverses the sign and encodes two disjoint directed paths. For every nonsignable pair in our construction, four trees certify that no signing works. The same construction shows that testing nonnegativity of all principal minors is coNP-complete for network matrices with unit diagonal and at most three nonzeros per column. With at most two, every such matrix passes. The complexity of finding a signing under a promise of existence remains a separate question.

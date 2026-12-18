@@ -1,0 +1,193 @@
+{
+  "spec_version": 1,
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/certificates.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/certificates.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/check.sh",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/FourIsSharp.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/Guide.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/nanoda.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/lake-manifest.json",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/lakefile.toml",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/lean-toolchain",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Audit.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Basic.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Certificate.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Complementary.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Construction.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Corollary6.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/DeletedVertex.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Digraph.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Env.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Examples.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Examples2.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Expansion.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/FourBases.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Height.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Instance.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Lemma4.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Lemma5.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/LinearSystem.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/LinkageTree.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Main.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Network.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/NetworkTU.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Oracle.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Theorem1.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/TU.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/TwoNonzeros.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/Walk.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian/WebbCorollary.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/pfaffian/Pfaffian.lean",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/targets.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/verification.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/lean/verify.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/matroid_check.cpp",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/matroid_check.txt",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/README.md",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/SHA256SUMS",
+      "usage": "ignore"
+    }
+  ],
+  "texlive_version": "2025"
+}

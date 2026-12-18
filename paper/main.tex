@@ -1,0 +1,96 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\setcounter{tocdepth}{1}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\captionsetup{labelsep=period}
+\hypersetup{
+  pdftitle={Pfaffian testing and signability for matrix pairs are coNP-complete},
+  pdfauthor={Nidhal Mghirbi and Seth Douglas},
+  bookmarksnumbered=true
+}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\FF}{\mathbb F}
+\newcommand{\one}{\mathbf{1}}
+
+\tikzset{
+  vertex/.style={circle,draw=black,fill=white,minimum size=6.4mm,
+    inner sep=1pt,font=\small,line width=.5pt},
+  first/.style={vertex,draw=blueink,fill=blueink!6,line width=.65pt},
+  second/.style={vertex,rectangle,rounded corners=1.3pt,draw=umber,
+    fill=umber!7,line width=.65pt},
+  ar/.style={-{Stealth[length=1.9mm,width=1.38mm]},line width=.58pt},
+  aa/.style={ar,draw=blueink,line width=1.03pt},
+  bb/.style={ar,draw=umber,dash pattern=on 3pt off 2pt,line width=.95pt},
+  lab/.style={font=\footnotesize,inner sep=1.1pt},
+  tag/.style={font=\footnotesize,inner sep=1.1pt}
+}
+
+\definecolor{blueink}{HTML}{245587}
+\definecolor{umber}{HTML}{99431B}
+
+\title{\vspace{-2.5em}Pfaffian testing and signability\\
+  for matrix pairs are $\mathrm{coNP}$-complete}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}
+Nidhal Mghirbi & Seth Douglas\\[-1pt]
+\small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118} &
+\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252}
+\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+When do the common bases of two rational matrices contribute the same nonzero determinant product, and can column signs enforce this condition? We prove that both decisions are coNP-complete. Hardness already holds for a graph incidence matrix paired with two copies of the identity. The key is a tree with two branches. Interchanging their destinations reverses the sign and encodes two disjoint directed paths. For every nonsignable pair in our construction, four trees certify that no signing works. The same construction shows that testing nonnegativity of all principal minors is coNP-complete for network matrices with unit diagonal and at most three nonzeros per column. With at most two, every such matrix passes. The complexity of finding a signing under a promise of existence remains a separate question.
+\end{abstract}
+
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see \hyperref[method]{How this work was done}).
+\par Archive, programs and Lean sources: \href{https://doi.org/10.5281/zenodo.25136257}{doi:10.5281/zenodo.25136257}.\\
+Theorems~A and~B were first deposited there on 12~December~2026.
+The certificate bound over arbitrary fields, the two-entry result for real weights of magnitude at most one and the explicit bound on search calls were first deposited there on 13~December~2026.
+\end{center}
+\noindent{\small\textit{Keywords}\quad Pfaffian pairs, signability, matroid intersection, network matrices, principal minors\par
+\noindent\textit{2020 MSC}\quad 05B35, 15A15, 68Q17, 05C20\par}
+
+{\small
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.58em plus 1pt}}
+\tableofcontents}
+\clearpage
+\input{introduction}
+\input{decisions}
+\input{construction}
+\input{trees}
+\input{network}
+\input{selection}
+\input{search}
+\input{discussion}
+\clearpage
+\input{method}
+\appendix
+\input{reproduction}
+\clearpage
+\input{formal}
+\clearpage
+\input{references}
+\end{document}

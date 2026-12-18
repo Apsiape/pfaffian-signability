@@ -1,0 +1,186 @@
+\section{The sign of a selected tree}\label{sec:trees}
+In this construction, a basis of $P$ contains one arc of every color. In color order the
+selected $P$-matrix is the identity. Simultaneous column permutations leave the determinant
+product unchanged. The selected incidence columns are independent precisely when the edges
+form a spanning tree. Indeed, a cycle gives a dependence, while a tree gives determinant
+$\pm1$ by successive leaf expansion. This applies also to parallel edges after ignoring
+directions.
+
+Both matrices are totally unimodular. For the incidence matrix, expand a square submatrix
+along a column with at most one nonzero. If no such column exists its column sums vanish. The
+claim for $P$ is immediate.
+
+\begin{lemma}\label{lem:sign}
+In a selected tree the two branches starting at $z$ end at different
+sinks. Write $s_i$ for the sink reached from special color $i$. Then
+$d(T)=+1$ if $(s_1,s_2)=(y,x)$ and $d(T)=-1$ if $(s_1,s_2)=(x,y)$.
+\end{lemma}
+
+\begin{proof}
+A repeated vertex on a branch would give a directed cycle. The sum of
+the selected incidence columns on that cycle would be zero. If the
+branches met again, sum the columns along each path to their first
+meeting point and subtract. The two sums telescope to the same vector.
+Their difference is a nontrivial dependence since the two first columns
+are distinct. Both cases contradict independence. A branch must therefore
+stop, and the only possible endpoints are $x,y$.
+
+Add to each special column the ordinary columns along its branch. Interior contributions
+telescope, leaving $-e_{s_1}$ and $-e_{s_2}$ because row $z$ was deleted. The resulting matrix
+has block form
+\[
+ \begin{pmatrix} -\Pi & *\\ 0 & U\end{pmatrix},
+ \qquad
+ \Pi=\begin{cases}
+ \left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)&(s_1,s_2)=(y,x),\\[3pt]
+ \left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)&(s_1,s_2)=(x,y).
+ \end{cases}
+\]
+Order the ordinary vertices so that every selected arc between them points
+forward. Such an order exists because there is no directed cycle. Give the row
+for $v$ and the column owned by $v$ the same new index. That column has $+1$
+at $v$ and possibly $-1$ at a later vertex, so $U$ becomes lower triangular.
+The two permutation signs cancel.
+Hence $\det U=1$ and $\det(-\Pi)=\det\Pi$ gives the sign.
+\end{proof}
+
+\smallskip\noindent\emph{Negative trees.}\enspace
+The baseline is connected. Every ordinary vertex reaches $z$ or a sink, and the two special
+arcs join $z$ to the sinks. Its $r$ edges therefore give a tree, of sign $+1$.
+
+A tree of sign $-1$ must start its first branch $z,c_1,p,a$. Going to $y$ would give the wrong
+sink, and returning to $z$ would give a cycle. Likewise the second starts $z,c_2,q,b$. No
+later arc can return to $z$. Suppressing the subdivision vertices gives the required disjoint
+paths $a\to x$ and $b\to y$ in $D$.
+
+\subsection{The obstruction to signing}\label{sec:signs}
+The next lemma completes the correspondence between trees and directed paths.
+
+\begin{lemma}\label{lem:linkage}
+There is a negative tree if and only if the normalized instance has a \mbox{directed two-linkage}.
+\end{lemma}
+
+\begin{proof}
+The preceding argument proves necessity. Conversely, choose disjoint paths in $D$.
+Prepend $z,c_1,p,a$ and $z,c_2,q,b$ and replace each used arc $e=uw$ by
+$u,t_e,w$. Simplicity and vertex disjointness ensure that each ordinary
+color receives at most one instruction. Keep the selected first arc where
+it is already the desired one, switch where necessary, and use the baseline
+at every vertex off the branches.
+
+Each unused subdivision points to $z$, even if its tail lies on a branch.
+An unused original nonsink points to an unused subdivision, since only its own
+tail can enter that subdivision. The entrances and gates are already on the
+branches. Thus every vertex is connected to $z$. There are $r$ edges on $r+1$
+vertices, giving a tree with pairing $(x,y)$.
+\end{proof}
+
+\goodbreak
+We use Webb's parity criterion \cite[Section 3.4, equation (3.4)]{webb}. The construction below supplies the required four bases for every negative tree.
+
+\begin{proposition}[Four common bases]\label{four}
+Every negative tree in the construction belongs to an inconsistent set of
+four common bases. Whenever the constructed pair is nonsignable, the least
+size of an inconsistent set is four.
+\end{proposition}
+\begin{proof}
+Write $T_J$ for the selection switching exactly the colors in $J$ from baseline.
+A negative tree switches both special colors $S=\{1,2\}$. Write it as
+$T_{S\cup R}$ with $R\cap S=\varnothing$. Separate the two sets of decisions.
+\[
+\begin{array}{c|cc}
+ &\text{ordinary choices at baseline}&\text{ordinary choices of the negative tree}\\ \hline
+ \text{direct special arcs}&T_{\varnothing}\quad(+)&T_R\quad(+)\\
+ \text{arcs to the entrances}&T_S\quad(+)&T_{S\cup R}\quad(-)
+\end{array}
+\]
+In $T_S$ the two entrances lead directly to $y$ and $x$. For $T_R$, delete
+the special arcs of the negative tree. Every ordinary vertex still has one
+outgoing arc, so following it must reach $z$, $x$ or $y$ by acyclicity.
+Adding $z\to y$ and $z\to x$ connects the graph. Both new selections are
+trees, and Lemma~\ref{lem:sign} gives the displayed signs. In particular $R$ is
+nonempty and the four trees are distinct.
+
+For each color its two options occur with even multiplicities across the four
+trees. Changing any column sign therefore preserves the product of the four
+signs, which is $-1$. Four equal signs would give $+1$.
+
+If the pair is nonsignable, some tree must be negative, since otherwise
+the original signs work. On the other hand, any three distinct common
+bases whose products agree up to sign give just two equations relative
+to one of them. The coefficient rows in~\eqref{eq:1} are distinct and
+nonzero, hence independent over $\FF_2$. The two equations can always be
+satisfied, as can any smaller collection. Here all products are $\pm1$,
+so the lower bound applies.
+\end{proof}
+
+The rational example in Section~\ref{sec:negative} shows why agreement up to sign matters.
+Webb \cite[Conjecture~3.12]{webb} asks whether a constant bound suffices
+for all regular matroid pairs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair}]
+If there is no linkage, Lemmas~\ref{lem:sign} and~\ref{lem:linkage} give product $+1$
+on every common basis. If there is a linkage, there is a negative basis as well
+as the positive baseline, and Proposition~\ref{four} excludes a signing.
+Thus both tests accept precisely the no-instances of the NP-complete directed
+two-linkage problem \cite{fhw}. The reductions have polynomial size.
+Proposition~\ref{prop:certificate} supplies membership.
+\end{proof}
+
+\smallskip\noindent\emph{Passing from matrices to matroids.}\enspace
+A column matroid records which sets of columns are independent.
+A matroid is regular if it has a totally unimodular representation.
+For two regular matroids of the same rank on a labelled set, Webb
+\cite[Section 3.1]{webb} asks whether there exist full-row-rank totally
+unimodular representations whose common basis determinants agree up to
+one global sign. This is equivalent to constancy of the products, since
+each determinant on a common basis is $1$ or $-1$.
+
+\begin{corollary}\label{webbcor}
+Recognizing Pfaffian matroid pairs in Webb's sense is coNP-complete even for
+a graphic matroid paired with a partition matroid of rank one on each two-element
+part, given by the graph and partition.
+\end{corollary}
+\begin{proof}
+Webb \cite[Section 3.1, Observation 3.1]{webb} reduces the representation question to signing one matrix, using Camion's uniqueness theorem for totally unimodular signings. We include the argument to make the reduction from a graph and a partition explicit.
+
+Normalize two full-row-rank
+totally unimodular representations of the same labelled matroid at a common
+basis, obtaining $[I\ U]$ and $[I\ V]$. Each minor of either right block is,
+up to sign, a basis-sized minor of the original matrix divided by a basis
+determinant, by completing with identity columns. Thus the blocks are totally
+unimodular and have the same support by single exchanges.
+
+Label each edge in the bipartite support graph by the ratio of the two entries.
+On a chordless cycle the associated square submatrix has exactly two nonzero
+permutation terms. They cancel in each representation by total unimodularity.
+Taking ratios shows that the product of the edge labels around the cycle is one.
+Splitting at chords gives the same conclusion for every cycle. Propagating
+signs along a spanning forest now expresses the ratios as products of row and
+column signs. Compensate for the row signs on the identity columns. Hence the two
+representations differ by invertible row operations and column signs.
+Row operations multiply every basis product by a common scalar, and column
+signs can be absorbed in a signing of one matrix. Webb's existence question
+therefore agrees with signability of the usual incidence and partition
+representations. Delete one incidence row per connected component and
+use one indicator row per part. These matrices are obtained in polynomial
+time, so Theorem~\ref{thm:pair}
+applies.
+\end{proof}
+
+\smallskip\noindent\emph{An additional expansion property.}\enspace
+Count both heads and the tail of each color. Under the reachability
+conditions of Section~\ref{sec:construction}, every proper nonempty set $J$
+of colors touches at least $|J|+2$ vertices. To see this, let
+$S$ be its ordinary owners and $j$ its number of special colors. We need $j+2$ touched
+vertices outside $S$.
+\begin{itemize}
+\item If $j=0$ and an owner offers $z$, it also has a route to a sink avoiding $z$. Its first
+exit from $S$ gives a second vertex. Otherwise only entrances and original owners of outdegree
+two occur, and both heads of any one lie outside $S$.
+\item If $j=1$, say color 1, we already have $z,y$. Follow $z,c_1,p,a,\ldots,x$ after $z$ and
+take the first vertex outside $S$. It differs from both. Color 2 is symmetric.
+\item If $j=2$, we have $z,x,y$. Some ordinary vertex is missing. All ordinary vertices can be
+reached from an entrance without passing through $z$ or a sink. A missing entrance or the
+first exit on such a route gives a fourth vertex.
+\end{itemize}

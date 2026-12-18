@@ -1,0 +1,94 @@
+\section{Introduction}\label{sec:intro}
+When can one determinant count all common bases of two matrices?
+Two questions arise. Do all the bases already contribute equally?
+If they do not, can changing column signs make them do so?
+
+Let $A,P$ be rational matrices with $r$ rows and the same ordered column set $E$.
+For $|T|=r$ put $d(T)=\det A[T]\det P[T]$, using the columns in $T$. Cauchy--Binet gives
+\[
+                 \det(AP^\top)=\sum_{|T|=r}d(T).
+\]
+The nonzero summands correspond to the \emph{common bases}. The pair is
+\emph{Pfaffian} if they all have one value $c\ne0$. Given one common basis we know $c$,
+so division by $c$ counts them. With no common basis the condition holds vacuously.
+The pair is \emph{signable} if some choice of signs for the columns of $A$ makes it
+Pfaffian. Signs on both matrices can be combined on the first.
+
+\begin{mainthm}[Pfaffian testing and signability]\label{thm:pair}
+It is coNP-complete to decide whether a pair is Pfaffian. It is also coNP-complete to decide
+whether multiplying columns of $A$ individually by $\pm1$ can make the pair Pfaffian. Both
+statements hold for a reduced directed incidence matrix $A$ and $P=[I_r\ I_r]$.
+\end{mainthm}
+
+The two decisions differ even in rank two. Take $A=[I_2\ J]$, where $J$ swaps the
+coordinate vectors, and $P=[I_2\ I_2]$. The two common bases contribute $+1$ and
+$-1$. Negating the last column of $A$ makes both contributions positive.
+
+Webb \cite[Chapter 3]{webb} posed the corresponding questions for regular matroids.
+Oki \cite[Problems 1 and 2]{oki} asks how to recognize a Pfaffian pair and
+how to find a signing. Theorem~\ref{thm:pair} answers the first question and
+classifies existence in the second. Neither decision belongs to NP unless
+$\mathrm{NP}=\mathrm{coNP}$. Finding a signing when existence is promised
+remains open here.
+
+\subsection{Two branches determine the sign}\label{sec:idea}
+Group the columns by their value in $P=[I_r\ I_r]$. Each group, called a \emph{color},
+contains two columns, each representing an arc in $A$. A basis of $P$ chooses one arc of each
+color. A basis of $A$ is a spanning tree when directions are forgotten.
+
+In the resulting tree a single vertex $z$ sends out two selected arcs, one of each special
+color. Two vertices $y,x$ send out none. Every other vertex sends out exactly one. Starting at
+$z$, follow each branch until it ends. A tree forces the branches to end at different sinks.
+The determinant records just the permutation of the sinks.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\value/\dest/\second in {0/{+1}/y/x,7.35/{-1}/x/y}{
+\begin{scope}[shift={(\dx,0)}]
+\node[vertex] (z) at (0,0) {$z$};
+\node[first] (a) at (1.78,.78) {$1$};
+\node[second] (b) at (1.78,-.78) {$2$};
+\node[vertex] (y) at (4.75,.78) {$y$};
+\node[vertex] (x) at (4.75,-.78) {$x$};
+\draw[aa] (z)--(a);\draw[bb] (z)--(b);
+\draw[aa] (a)--(\dest);
+\draw[bb,preaction={draw=white,line width=4.4pt,solid,-}] (b)--(\second);
+\node[tag] at (2.3,1.53) {$d(T)=\value$};
+\end{scope}}
+\draw[black!38] (6.04,-1.26)--(6.04,1.75);
+\end{tikzpicture}
+\caption{The endpoint permutation. The solid branch starts with color 1 and the dashed branch with color 2. Each line after the first arc can stand for a path. The crossing on the right is not a vertex.}\label{fig:1}
+\end{figure}
+
+Our construction supplies a tree with the first pairing. Realizing the second requires
+vertex-disjoint paths $a\to x$ and $b\to y$ in a prescribed digraph. This is the directed
+two-linkage problem of Fortune, Hopcroft and Wyllie \cite{fhw}. Section~\ref{sec:construction}
+constructs the graph. Section~\ref{sec:trees} proves that the endpoint permutation has exactly
+the sign shown in Figure~\ref{fig:1}.
+
+\smallskip\noindent\emph{Why signing cannot help.}\enspace
+Starting with a tree whose destinations are swapped, exchange its two special
+choices as a group with those of the original tree. Both new trees have the
+original pairing. The four products have signs $+,+,+,-$. Each column occurs
+an even number of times, so the product of the four signs stays negative
+under every signing. Four equal signs would have positive product.
+
+\begin{mainthm}[Sparsity threshold for network matrices]\label{thm:sparse}
+Deciding whether all principal minors of a rational square matrix are nonnegative
+(the $P_0$ property) is coNP-complete even for network matrices supplied with a network
+representation, with diagonal one and at most three nonzeros per column, including
+the diagonal. With at most two, every such matrix is $P_0$.
+In fact the latter conclusion holds for any real matrix with unit diagonal,
+at most two nonzeros per column and entries of magnitude at most one.
+Under the same sparsity and diagonal assumptions, if the entries lie in $\{0,\pm1\}$, every principal minor is zero or a power of two.
+\end{mainthm}
+
+\smallskip\noindent\emph{Reading guide.}\enspace
+Section~\ref{sec:cert} gives certificates for both decisions.
+Sections~\ref{sec:construction} and~\ref{sec:trees} prove Theorem~\ref{thm:pair}.
+For Theorem~\ref{thm:sparse}, Section~\ref{sec:network} turns a set of switched colors
+into the index set of a principal minor with the same value as the selected product.
+Section~\ref{sec:examples} applies the construction to signed rows.
+Section~\ref{sec:oracle} gives a search algorithm with an NP oracle.
+Appendices~\ref{sec:reproduce} and~\ref{sec:formal} describe the computations and Lean proofs.

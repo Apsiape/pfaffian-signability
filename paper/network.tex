@@ -1,0 +1,71 @@
+\section{A sharp sparsity threshold for network matrices}\label{sec:network}
+The strict $P$ property requires positive principal minors, whereas $P_0$ permits
+zeros. Coxson \cite{cox} proved coNP-completeness for $P$ and Tseng \cite{tseng}
+for $P_0$ on general rational inputs. Our result locates the threshold within
+network matrices. Such a matrix is $B^{-1}C$, where $B$ is the reduced incidence
+matrix of a directed spanning tree and $C$ consists of further incidence columns
+with the same row deleted. The tree and arcs can be included in the input.
+
+For context, choose one column from each corresponding pair in $[I\ N]$.
+The determinant in color order is the principal minor indexed by the choices
+from $N$. Thus $P_0$ is equivalent to sign constancy on the common bases of
+$([I\ N],[I\ I])$, since the empty choice gives $+1$. This is the case with identity first block of Willson's complementary-column criterion, as stated by Chaiken \cite[Theorem 4.1]{chaiken}. Together with Tseng's result it already gives coNP-hardness of sign constancy for rational pairs. For general rational
+$N$ positive minors can have different magnitudes. For network matrices, every
+nonzero minor has magnitude one, which is precisely what allows the same
+construction to give both hardness results.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sparse}]
+A negative principal minor is a polynomial certificate. For hardness form $N=B^{-1}C$ from the
+baseline tree and alternative arcs in Section~\ref{sec:construction}. This is a network
+matrix. Each column of $N$ is the signed path in the tree between the endpoints of the
+corresponding alternative arc. Indeed the signed sum of the columns along that path telescopes
+to the required incidence column and $B$ is invertible.
+
+At baseline, $x,y,p,q$ and every $t_e$ are distance one from $z$. Entrances and original
+nonsinks are distance two. Each alternative arc has an endpoint at distance at most one from
+$z$, by Table~\ref{tab:colors}. The route via $z$ thus has length at most three, bounding
+every column support.
+
+For a set $J$ of colors, let $T_J$ choose just the alternatives indexed by $J$, with all other
+colors at baseline. Multiply its incidence matrix in color order on the left by $B^{-1}$.
+Expanding along the unchanged identity columns gives
+\[
+ \det N[J,J]=\frac{d(T_J)}{d(T_\varnothing)} .
+ \tag{2}\label{eq:2}
+\]
+There is no permutation sign, since the deleted rows and columns have the same indices. The
+formula includes singular choices. Replacing arbitrary columns $I$ by equally many
+alternatives $J$ likewise gives $\det N[I,J]$ up to sign as a ratio of an incidence minor to
+$\det B$. Thus $N$ is totally unimodular.
+
+The diagonal is the one place we need the input to be loopless.
+By~\eqref{eq:2}, it suffices to check each single switch.
+Switching one special arc preserves its
+destination via the entrance. A switched entrance leads to a gate returning to
+$z$. A switched gate leads to a source and then back to $z$ via a subdivision.
+Changing an original nonsink leads to $z$ directly or via a subdivision.
+Finally, switching $t_{uw}$ to $w$ leads to a sink or back to $z$ through a
+different subdivision, since $u\ne w$. In each case the graph stays connected
+and the two sinks keep their order. Hence $N_{ii}=1$.
+For comparison, a first arc $e=uu$ would give a cycle between $u$ and
+$t_e$ after the switch at $t_e$, forcing a zero diagonal entry.
+
+By Lemma~\ref{lem:linkage} a negative principal minor exists exactly on a positive linkage instance.
+This reduction also supplies a network representation.
+
+\smallskip\noindent\emph{The case of two nonzeros per column.}\enspace
+In fact let $N$ be any real matrix with unit diagonal, at most one
+off-diagonal nonzero per column and $|N_{ij}|\le1$. Draw $j\to i$ for
+each off-diagonal nonzero $N_{ij}$. Outdegree is at most one, so directed
+cycles are vertex-disjoint. In the expansion of a principal minor, each
+nonzero term chooses entire cycles and uses the diagonal elsewhere.
+Every subset of the induced cycles is allowed. Thus
+\[
+ \det N[J,J]=\prod_{C}\left(1+(-1)^{|C|-1}
+             \prod_{j\to i\ \text{in }C}N_{ij}\right),
+\]
+where $C$ ranges over directed cycles on $J$. Each factor is nonnegative.
+For entries in $\{0,\pm1\}$ each factor is zero or two, so every principal
+minor is zero or a power of two, including $2^0=1$. This proves the
+two-entry claim even without total unimodularity.
+\end{proof}

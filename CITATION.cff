@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite the paper.
+type: software
+title: "Pfaffian testing and signability for matrix pairs are coNP-complete"
+version: "1.1.1"
+doi: "10.5281/zenodo.25136257"
+date-released: '2026-12-13'
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25136257"
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: "10.5281/zenodo.25172557"
+    description: "Version 1.1.1"
+authors: [{"family-names": "Mghirbi", "given-names": "Nidhal", "orcid": "https://orcid.org/0009-0005-6534-1118"}, {"family-names": "Douglas", "given-names": "Seth", "orcid": "https://orcid.org/0009-0007-4708-3252"}]
+keywords: ["Pfaffian orientations", "signability", "matrix pairs", "coNP-completeness", "network matrices", "matroids", "computational complexity", "Lean"]

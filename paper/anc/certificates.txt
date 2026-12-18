@@ -1,0 +1,5 @@
+Rational pairs checked against all column signings: 600
+inconsistent 2
+signable 227
+unequal 306
+vacuous 65

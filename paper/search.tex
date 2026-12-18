@@ -1,0 +1,28 @@
+\section{Finding a signing with an oracle}\label{sec:oracle}
+We finish with an oracle bound for the search question raised by Oki~\cite[Problem 2]{oki}.
+
+\begin{proposition}\label{prop:oracle}
+For rational input one can construct a signing, or report that none exists, in polynomial time
+with an NP oracle. In particular the total search problem belongs to $\mathrm{FP}^{\mathrm{NP}}$.
+\end{proposition}
+
+\begin{proof}
+Ask whether a common basis exists. If none exists, return the all-positive signing. Otherwise
+recover a basis $T_0$ by fixing one membership bit at a time and asking whether a completion
+exists.
+
+Begin with an empty system. Solve it for $s$, reporting failure if it is inconsistent. Ask
+whether some common basis $T$ has a signed product different from that of $T_0$. This is an NP
+query by exact determinant computation. A negative answer certifies $s$. Otherwise recover $T$
+by the same bitwise procedure.
+
+If $|d(T)|\ne |d(T_0)|$, signing is impossible. Otherwise append~\eqref{eq:1} for $T$ and
+repeat. The new equation excludes $s$, so it causes inconsistency or raises the rank. There
+are at most $|E|$ rank increases. Thus the loop makes at most $|E|+1$
+search calls for a violating basis, in addition to the initial search
+for $T_0$. Each search uses only polynomially many NP decisions.
+\end{proof}
+
+Either coNP-complete test therefore suffices by polynomial-time Turing reduction, since oracle
+answers may be complemented. Conversely, a total search algorithm decides existence by its
+output.

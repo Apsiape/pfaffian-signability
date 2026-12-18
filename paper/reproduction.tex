@@ -1,0 +1,55 @@
+\section{Reproducing the computations}\label{sec:reproduce}
+Find the programs and transcripts in \texttt{anc/} on Zenodo
+(\href{https://doi.org/10.5281/zenodo.25136257}{doi:10.5281/zenodo.25136257}).
+Use a POSIX shell, \texttt{diff}, \texttt{g++} with C++17 and GCC bit intrinsics,
+and Python 3.10 or later with assertions enabled. The Python program uses only the standard library.
+
+Run \texttt{sh anc/check.sh} from the directory containing \texttt{main.tex}.
+The script compares the outputs in \texttt{anc/replay/} with the transcripts
+and prints \mbox{\texttt{matroid\_check passed}} and
+\mbox{\texttt{certificates passed}} on success. For full output, run
+\begin{verbatim}
+g++ -std=c++17 -O3 anc/matroid_check.cpp -o matroid_check
+./matroid_check 6
+python3 anc/certificates.py
+\end{verbatim}
+
+\smallskip\noindent\emph{Directed paths and determinants.}\enspace
+Fix $a,b,x,y$ as the first four vertices. For each nonsink enumerate all one- or
+two-element sets of heads excluding the tail and both sources. Use increasing
+head order for baseline choices at binary forks. Keep exactly the digraphs in
+which every vertex is reached from a source and reaches a sink, and $a$ reaches
+$x$ and $b$ reaches $y$. We count labelled digraphs without quotienting by
+isomorphisms. Table~\ref{tab:counts} reports the complete enumeration.
+
+\begin{table}[htbp]
+\centering
+\caption{Normalized inputs and choices of one arc per color.}\label{tab:counts}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Vertices & Inputs & With linkage & Transversals & Negative trees\\ \midrule
+4 & 4 & 4 & 9,216 & 9\\
+5 & 43 & 39 & 704,512 & 406\\
+6 & 1,251 & 1,097 & 158,957,568 & 63,638\\ \midrule
+Total & 1,298 & 1,140 & 159,671,296 & 64,053\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program enumerates simple directed paths independently of the matrix calculation.
+It computes each determinant by leaf expansion and solves the signing equations over
+$\FF_2$. For all $64{,}053$ negative trees it also checks the other three corners
+of Proposition~\ref{four}. A linkage existed exactly when a negative tree existed,
+equivalently when signing failed. The program also verifies expansion and the
+column support bound.
+Signs are measured relative to the baseline in the program's vertex order.
+
+\smallskip\noindent\emph{Rational pairs.}\enspace
+\texttt{certificates.py} implements the oracle by enumeration
+on $600$ small rational pairs. It compares the result with an exhaustive search
+through column signings and checks the certificate bound of
+Proposition~\ref{prop:certificate} on each negative answer.
+Of the 600 pairs, 65 have no common basis, 227 are signable with a common
+basis, 306 fail on magnitudes and 2 have inconsistent signing equations.

@@ -1,0 +1,3 @@
+n=4 raw=9 normalized=4 linked=4 cyclic=0 max_rank=12 transversals=9216 baseline_sign=5476 opposite_sign=9 four_base_witnesses=9 singular=3731 proper_families=9208 PASS
+n=5 raw=108 normalized=43 linked=39 cyclic=0 max_rank=15 transversals=704512 baseline_sign=415712 opposite_sign=406 four_base_witnesses=406 singular=288394 proper_families=704426 PASS
+n=6 raw=3600 normalized=1251 linked=1097 cyclic=346 max_rank=18 transversals=158957568 baseline_sign=91222384 opposite_sign=63638 four_base_witnesses=63638 singular=67671546 proper_families=158955066 PASS
